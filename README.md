@@ -6,7 +6,7 @@ A Kotlin library wrapper for the TabNews API, providing a clean interface for An
 
 ```kotlin
 dependencies {
-    implementation("com.github.rphlfc:tabnews-kotlin:1.0.7")
+    implementation("com.github.rphlfc:tabnews-kotlin:1.0.8")
 }
 ```
 
@@ -292,6 +292,10 @@ class MainActivity : AppCompatActivity() {
 - Kotlin 1.8+
 
 ## Changelog
+
+### 1.0.8
+- Fixed `getComments`, `getContentParent` and `getContentRoot` failing when TabNews returns removed content without its details. `Content` now falls back to defaults for the missing fields
+- Added `Content.isUnavailable` to tell those apart — there is no author, slug or body, but `children` is still valid
 
 ### 1.0.7
 - Added `editContent(ownerUsername, slug, ...)` to `ContentRepository` — edits an existing post or comment via `PATCH /contents/{username}/{slug}` (only provided fields are updated)
